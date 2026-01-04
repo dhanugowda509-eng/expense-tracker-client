@@ -13,6 +13,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from "axios";
 import { toast } from 'react-toastify';
+import { baseUrl } from '../api';
 
 export default function () {
     const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function () {
         //console.log(formData);
         setIsLoading(true);
         try {
-            const res = await axios.post(`http://localhost:7000/api/expense/insert`,
+            const res = await axios.post(`${baseUrl}/api/expense/insert`,
                 formData
             );
             //console.log(res);
